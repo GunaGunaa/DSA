@@ -8,7 +8,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-class ArrayEasy {
+public class ArrayEasy {
 
     /**
      * Finds two distinct indices whose values sum to the target.
@@ -23,6 +23,7 @@ class ArrayEasy {
      * @param target target sum value
      * @return array of two indices whose values sum to target
      *
+     * @see <a href="https://leetcode.com/problems/two-sum/">LeetCode - Two Sum</a>
      * @pattern Brute Force / Nested Loops
      * @complexity
      * Time:  O(n²) — nested loops over all pairs
@@ -52,6 +53,7 @@ class ArrayEasy {
      * @param t target sum value
      * @return array of two indices whose values sum to target
      *
+     * @see <a href="https://leetcode.com/problems/two-sum/">LeetCode - Two Sum</a>
      * @pattern Hash Map / Complement Search
      * @complexity
      * Time:  O(n) — single pass with O(1) map lookups
@@ -87,6 +89,7 @@ class ArrayEasy {
      * @param nums sorted integer array
      * @return count of unique elements after duplicates removed
      *
+     * @see <a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array/">LeetCode - Remove Duplicates from Sorted Array</a>
      * @pattern Two-Pointer / In-Place Deduplication
      * @complexity
      * Time:  O(n) — single pass through the array
@@ -117,6 +120,7 @@ class ArrayEasy {
      * @param nums input integer array
      * @return the same array transformed into its running sum
      *
+     * @see <a href="https://leetcode.com/problems/running-sum-of-1d-array/">LeetCode - Running Sum of 1d Array</a>
      * @pattern Prefix Sum / In-Place Update
      * @complexity
      * Time:  O(n) — single pass through the array
@@ -142,6 +146,7 @@ class ArrayEasy {
      * @param nums input integer array
      * @return same array with even elements first, odd elements later
      *
+     * @see <a href="https://leetcode.com/problems/sort-array-by-parity/">LeetCode - Sort Array By Parity</a>
      * @pattern Two-Pointer / In-Place Partition
      * @complexity
      * Time:  O(n) — single pass with swaps
@@ -176,6 +181,7 @@ class ArrayEasy {
      * @param n midpoint index separating first and second halves
      * @return new array with shuffled elements [x1,y1,x2,y2,...,xn,yn]
      *
+     * @see <a href="https://leetcode.com/problems/shuffle-the-array/">LeetCode - Shuffle the Array</a>
      * @pattern Index Mapping / Two-Pointer
      * @complexity
      * Time:  O(n) — iterates through first half once
@@ -211,6 +217,7 @@ class ArrayEasy {
      * @param n midpoint index separating first and second halves
      * @return new array with shuffled elements [x1,y1,x2,y2,...,xn,yn]
      *
+     * @see <a href="https://leetcode.com/problems/shuffle-the-array/">LeetCode - Shuffle the Array</a>
      * @pattern Index Mapping
      * @complexity
      * Time:  O(n) — single pass through half of array
@@ -239,6 +246,7 @@ class ArrayEasy {
      * @param nums input integer array
      * @return modified array after operations and zero shifting
      *
+     * @see <a href="https://leetcode.com/problems/apply-operations-to-an-array/">LeetCode - Apply Operations to an Array</a>
      * @pattern Two-Pointer / In-Place Transformation
      * @complexity
      * Time:  O(n) — two linear passes through array
@@ -286,6 +294,7 @@ class ArrayEasy {
      * @param nums2 second input integer array
      * @return array of unique elements appearing in both arrays
      *
+     * @see <a href="https://leetcode.com/problems/intersection-of-two-arrays/">LeetCode - Intersection of Two Arrays</a>
      * @pattern Brute Force / Nested Loops
      * @complexity
      * Time:  O(n * m) — nested loops comparing all elements
@@ -318,6 +327,7 @@ class ArrayEasy {
      * @param nums2 second input integer array
      * @return array of unique elements appearing in both arrays
      *
+     * @see <a href="https://leetcode.com/problems/intersection-of-two-arrays/">LeetCode - Intersection of Two Arrays</a>
      * @pattern Hashing / Set-Based Lookup
      * @complexity
      * Time:  O(n + m) — where n and m are lengths of nums1 and nums2
@@ -353,6 +363,7 @@ class ArrayEasy {
      * @param target target sum value
      * @return array of two 1-indexed positions whose values sum to target
      *
+     * @see <a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/">LeetCode - Two Sum II – Input Array Is Sorted</a>
      * @pattern Hash Map / Complement Search
      * @complexity
      * Time:  O(n) — single pass with O(1) map lookups
@@ -386,6 +397,7 @@ class ArrayEasy {
      * @param words array of strings
      * @return list of strings appearing as substrings in other words
      *
+     * @see <a href="https://leetcode.com/problems/string-matching-in-an-array/">LeetCode - String Matching in an Array</a>
      * @pattern Brute Force / Nested Loops
      * @complexity
      * Time:  O(n² * m) — compares all pairs, substring check takes O(m)
@@ -417,6 +429,7 @@ class ArrayEasy {
      * @param words array of strings
      * @return list of strings appearing as substrings in other words
      *
+     * @see <a href="https://leetcode.com/problems/string-matching-in-an-array/">LeetCode - String Matching in an Array</a>
      * @pattern Brute Force / Sorting Optimization
      * @complexity
      * Time:  O(n² * m) — sorting O(n log n) + substring checks O(n² * m)
@@ -454,6 +467,7 @@ class ArrayEasy {
      * @param nums2 second sorted array
      * @param n number of valid elements in nums2
      *
+     * @see <a href="https://leetcode.com/problems/merge-sorted-array/">LeetCode - Merge Sorted Array</a>
      * @pattern Two-Pointer / Merge from End
      * @complexity
      * Time:  O(m + n) — each element processed once
@@ -474,4 +488,207 @@ class ArrayEasy {
             nums1[k--] = nums2[j--];
         }
     }
+
+
+    /**
+     * Finds the majority element in an array using the Boyer–Moore Voting Algorithm.
+     *
+     * <p>The majority element is the value that appears more than ⌊n/2⌋ times.
+     * The problem guarantees that such an element always exists.</p>
+     *
+     * <p><b>Example:</b></p>
+     * <pre>
+     * Input:  [2,2,1,1,1,2,2]
+     * Output: 2
+     * Explanation: 2 appears 4 times which is more than half of array length (7/2).
+     * </pre>
+     *
+     * @param nums the input array of integers
+     * @return the majority element
+     *
+     * @see <a href="https://leetcode.com/problems/majority-element/">LeetCode - Majority Element</a>
+     * @pattern Boyer–Moore Voting Algorithm
+     * @complexity
+     * Time:  O(n) — single pass through the array<br>
+     * Space: O(1) — no extra data structure is used
+     */
+    public int majorityElement(int[] nums){
+        Integer majorityElement = null;
+        int count = 0;
+        for (int num:nums) {
+            if (count == 0){
+                majorityElement = num;
+            }
+
+            if (majorityElement == num) count++ ;else count--;
+        }
+        return majorityElement;
+    }
+
+    /**
+     * Finds the majority element in an array using a frequency HashMap.
+     *
+     * <p>The majority element is defined as the element that appears more than ⌊n/2⌋ times.
+     * Since the problem guarantees such an element exists, the first value exceeding
+     * the threshold is returned.</p>
+     *
+     * <p><b>Example:</b></p>
+     * <pre>
+     * Input:  [2,2,1,1,1,2,2]
+     * Output: 2
+     * Explanation: 2 appears 4 times out of 7, which is more than half.
+     * </pre>
+     *
+     * @param nums the input array of integers
+     * @return the majority element
+     *
+     * @see <a href="https://leetcode.com/problems/majority-element/">LeetCode - Majority Element</a>
+     * @pattern HashMap Frequency Count
+     * @complexity
+     * Time:  O(n) — each element processed once<br>
+     * Space: O(n) — HashMap stores element counts (worst case all unique)
+     */
+    public int majorityElementUsingHashMap(int[] nums) {
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        for (int num : nums) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+
+            // Early exit when majority condition is met
+            if (map.get(num) > nums.length / 2) {
+                return num;
+            }
+        }
+
+        // This point is never reached because a majority always exists
+        return -1;
+    }
+
+    /**
+     * Moves all zeros in the given array to the end while preserving the order of non-zero elements.
+     *
+     * This operation is done in-place without using extra space.
+     * <p>
+     * **Approach: Two-Pointer Technique**
+     * - Use one pointer (`insertPos`) to track where the next non-zero number should go.
+     * - Iterate through the array and move each non-zero value to the front.
+     * - After processing all non-zero numbers, fill remaining indexes with zeros.
+     *
+     * **Time Complexity:** O(n)
+     * - We iterate through the array once for non-zero placement and once (at most) for filling zeros.
+     *
+     * **Space Complexity:** O(1)
+     * - No additional data structures are used.
+     *
+     * @param nums the integer array to modify
+     */
+    public void moveZeroes(int[] nums) {
+        int insertPos = 0;
+
+        // Step 1: Shift all non-zero values to the beginning
+        for (int num : nums) {
+            if (num != 0) {
+                nums[insertPos++] = num;
+            }
+        }
+        // Step 2: Fill the remaining elements with zeros
+        while (insertPos < nums.length) {
+            nums[insertPos++] = 0;
+        }
+    }
+
+
+    /**
+     * Finds the maximum profit possible from a single stock transaction
+     * (buy once, sell once) where the buy must occur before the sell.
+     *
+     * <p><b>Approach:</b> Greedy — track the lowest price seen so far
+     * and compute the best profit at each step.</p>
+     *
+     * <p><b>Example:</b></p>
+     * <pre>
+     * Input:  [7,1,5,3,6,4]
+     * Output: 5
+     * // Buy at 1, sell at 6
+     * </pre>
+     *
+     * @param prices array where prices[i] is the stock price on day i
+     * @return maximum profit possible or 0 if no profit exists
+     *
+     * @complexity
+     * Time:  O(n) — one pass through the array
+     * Space: O(1) — constant extra memory
+     *
+     * @pattern Greedy / Single Pass
+     */
+    public int maxProfit(int[] prices) {
+
+        int buy = prices[0];
+        int profit = 0;
+
+        for (int i = 1; i < prices.length; i++) {
+
+            if (prices[i] < buy) {
+                buy = prices[i]; // update lowest price so far
+            } else {
+//                if(profit<prices[i]-buy){
+//                    profit = prices[i]-buy;
+//                }
+                // Using Math.max for cleaner comparison
+                profit = Math.max(profit, prices[i] - buy); // just return large value
+            }
+        }
+
+        return profit;
+    }
+
+    /**
+     * Finds the pivot index in an array where the sum of elements to the left
+     * is equal to the sum of elements to the right.
+     *
+     * <p>The pivot index is the first index where:
+     * <pre>
+     * leftSum == totalSum - leftSum - nums[i]
+     * </pre>
+     * If no such index exists, returns {@code -1}.</p>
+     *
+     * <b>Example:</b>
+     * <pre>
+     * Input:  [1, 7, 3, 6, 5, 6]
+     * Output: 3
+     * Explanation:
+     * left  sum = 1 + 7 + 3 = 11
+     * right sum = 5 + 6     = 11
+     * </pre>
+     *
+     * @param nums the input array of integers
+     * @return the pivot index, or -1 if none exists
+     *
+     * @pattern Prefix Sum / Running Sum
+     *
+     * @complexity
+     * Time:   O(n) — one pass to compute total sum and one pass to locate pivot
+     * Space:  O(1) — constant extra variables
+     *
+     * @see <a href="https://leetcode.com/problems/find-pivot-index/">
+     *      LeetCode - Find Pivot Index</a>
+     */
+        public int pivotIndex(int[] nums) {
+            int sum = 0;
+            for (int num : nums) {
+                sum += num;
+            }
+
+            int leftSum = 0;
+            for (int i = 0; i < nums.length; i++) {
+                int rightSum = sum - leftSum - nums[i];
+                if (leftSum == rightSum) {
+                    return i;
+                }
+                leftSum += nums[i];
+            }
+
+            return -1;
+        }
+
 }

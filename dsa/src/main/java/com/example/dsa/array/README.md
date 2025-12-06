@@ -41,6 +41,17 @@ Pattern: Prefix Sum
 Link: https://leetcode.com/problems/find-pivot-index/
 ---
 
+#	Problem	Pattern	Link
+1	Find the Highest Altitude	Prefix Sum	https://leetcode.com/problems/find-the-highest-altitude/
+
+2	Remove Element	Two Pointers	https://leetcode.com/problems/remove-element/
+
+3	Relative Sort Array	Sorting + Hashing	https://leetcode.com/problems/relative-sort-array/
+
+4	Contains Duplicate	Set Lookup	https://leetcode.com/problems/contains-duplicate/
+
+5	Squares of a Sorted Array	Two Pointers (Left/Right)	https://leetcode.com/problems/squares-of-a-sorted-array/
+
 ## 🔧 Java Collections - Key Methods
 
 | Structure       | Key Methods                           |
